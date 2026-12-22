@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f1e6">
+  <title>STUD SIP — Brick Water Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="widget-shell" aria-label="Lego water tracker">
+      <div class="widget-card" id="widget-card">
+        <!-- Full-bleed live Lego physics & baseplate canvas -->
+        <canvas id="lego-canvas" aria-hidden="true"></canvas>
+
+        <!-- Top tactile controls inside the widget -->
+        <header class="widget-header">
+          <div class="title-block">
+            <h1 class="day-title">Today</h1>
+            <p class="goal-subtitle" id="goal-subtitle">3 glasses to go</p>
+          </div>
+
+          <div class="action-cluster">
+            <button
+              type="button"
+              class="icon-btn"
+              id="sound-btn"
+              title="Toggle brick sounds"
+              aria-label="Toggle brick sounds"
+              aria-pressed="true"
+            >
+              <i data-lucide="volume-2" class="icon-svg"></i>
+            </button>
+
+            <button
+              type="button"
+              class="icon-btn"
+              id="undo-btn"
+              title="Undo 250 ml (orange brick separator)"
+              aria-label="Undo 250 ml"
+            >
+              <i data-lucide="undo-2" class="icon-svg"></i>
+            </button>
+
+            <button
+              type="button"
+              class="pour-btn"
+              id="pour-btn"
+              aria-label="Add 250 ml"
+            >
+              <i data-lucide="plus" class="plus-svg"></i>
+              <span class="tabular" id="pour-label">250 ml</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Right-hand embossed brick measurement ruler -->
+        <aside class="ruler" aria-hidden="true" id="ruler">
+          <div class="tick" data-liters="2.00"><span>2 L</span><i></i></div>
+          <div class="tick minor" data-liters="1.75"><i></i></div>
+          <div class="tick" data-liters="1.50"><span>1.5</span><i></i></div>
+          <div class="tick minor" data-liters="1.25"><i></i></div>
+          <div class="tick" data-liters="1.00"><span>1</span><i></i></div>
+          <div class="tick minor" data-liters="0.75"><i></i></div>
+          <div class="tick" data-liters="0.50"><span>0.5</span><i></i></div>
+          <div class="tick minor" data-liters="0.25"><i></i></div>
+        </aside>
+      </div>
+
+      <!-- Compact studio toolbar below the widget -->
+      <div class="studio-bar">
+        <div class="segmented" role="tablist" aria-label="Cup size">
+          <button type="button" class="seg-btn" data-step="150" role="tab" aria-selected="false">150 ml</button>
+          <button type="button" class="seg-btn active" data-step="250" role="tab" aria-selected="true">250 ml</button>
+          <button type="button" class="seg-btn" data-step="500" role="tab" aria-selected="false">500 ml</button>
+        </div>
+
+        <div class="swatch-group" role="radiogroup" aria-label="Pool tile theme">
+          <button type="button" class="plate-swatch active" data-plate="yellow" title="Sunlit Butter Tile" aria-label="Sunlit Butter Tile" aria-checked="true"></button>
+          <button type="button" class="plate-swatch" data-plate="cream" title="Warm Travertine" aria-label="Warm Travertine" aria-checked="false"></button>
+          <button type="button" class="plate-swatch" data-plate="sage" title="Olive Bathhouse Tile" aria-label="Olive Bathhouse Tile" aria-checked="false"></button>
+        </div>
+
+        <button type="button" class="mini-icon-btn" id="reset-btn" title="Reset today" aria-label="Reset today">
+          <i data-lucide="rotate-ccw" class="mini-svg"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
