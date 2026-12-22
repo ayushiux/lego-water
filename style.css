@@ -1,0 +1,401 @@
+:root {
+  --surface-bg: #f6f3ea;
+  --ink-navy: #0e1a4a;
+  --ink-muted: rgba(14, 26, 74, 0.72);
+  --btn-navy: #0d1c54;
+  --btn-navy-hover: #14276d;
+  --plate-top: #f9d63c;
+  --plate-bottom: #f2ca2a;
+  --plate-ring: rgba(14, 26, 74, 0.08);
+  --icon-pill: rgba(14, 26, 74, 0.08);
+  --icon-pill-hover: rgba(14, 26, 74, 0.14);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+body[data-plate="cream"] {
+  --plate-top: #f5ecdc;
+  --plate-bottom: #ebe0cb;
+}
+
+body[data-plate="sage"] {
+  --plate-top: #d7e3c5;
+  --plate-bottom: #c9d8b4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  background: radial-gradient(circle at 50% 20%, #fbf9f3 0%, #efeadc 100%);
+  color: var(--ink-navy);
+  font: 16px/1.4 "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.widget-shell {
+  width: min(468px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.widget-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 52px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--plate-top) 0%, var(--plate-bottom) 100%);
+  box-shadow:
+    0 24px 56px rgba(18, 28, 62, 0.14),
+    0 4px 12px rgba(18, 28, 62, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(14, 26, 74, 0.1);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+#lego-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+#lego-canvas:active {
+  cursor: grabbing;
+}
+
+.widget-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 28px 26px 0 30px;
+  pointer-events: none;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.day-title {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.05;
+  font-weight: 900;
+  color: var(--ink-navy);
+  letter-spacing: 0;
+}
+
+.goal-subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0;
+}
+
+.action-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--icon-pill);
+  color: var(--ink-navy);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 140ms var(--ease), background-color 140ms var(--ease), opacity 140ms var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--icon-pill-hover);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-btn:disabled {
+  opacity: 0.36;
+  cursor: default;
+  transform: none;
+}
+
+.icon-svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.3;
+}
+
+.pour-btn {
+  position: relative;
+  height: 48px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--btn-navy);
+  color: #ffffff;
+  font: 800 17px/1 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow:
+    0 10px 22px rgba(13, 28, 84, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 130ms var(--ease), background-color 130ms var(--ease), box-shadow 130ms var(--ease);
+}
+
+.pour-btn:hover {
+  background: var(--btn-navy-hover);
+}
+
+.pour-btn:active,
+.pour-btn.pouring {
+  transform: translateY(2px) scale(0.97);
+  box-shadow:
+    0 4px 12px rgba(13, 28, 84, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.plus-svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.8;
+}
+
+/* Measurement Ruler */
+.ruler {
+  position: absolute;
+  right: 18px;
+  top: 33%;
+  bottom: 7%;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(14, 26, 74, 0.56);
+  transition: color 200ms var(--ease);
+}
+
+.tick i {
+  display: block;
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(14, 26, 74, 0.34);
+  transition: background-color 200ms var(--ease);
+}
+
+.tick.minor i {
+  width: 11px;
+}
+
+.tick.submerged {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 2px rgba(7, 25, 86, 0.45);
+}
+
+.tick.submerged i {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+/* Compact Studio Bar Below Widget */
+.studio-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(14, 26, 74, 0.08);
+  box-shadow: 0 6px 20px rgba(14, 26, 74, 0.05);
+  backdrop-filter: blur(12px);
+}
+
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(14, 26, 74, 0.06);
+}
+
+.seg-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font: 700 12.5px/1 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+}
+
+.seg-btn:hover {
+  color: var(--ink-navy);
+}
+
+.seg-btn.active {
+  background: #ffffff;
+  color: var(--ink-navy);
+  box-shadow: 0 2px 6px rgba(14, 26, 74, 0.1);
+}
+
+.seg-btn:active {
+  transform: scale(0.95);
+}
+
+.swatch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plate-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid rgba(14, 26, 74, 0.16);
+  cursor: pointer;
+  position: relative;
+  transition: transform 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.plate-swatch[data-plate="yellow"] {
+  background: #f6d034;
+}
+.plate-swatch[data-plate="cream"] {
+  background: #efe5d3;
+}
+.plate-swatch[data-plate="sage"] {
+  background: #d0dec0;
+}
+
+.plate-swatch.active {
+  border-color: var(--ink-navy);
+  transform: scale(1.1);
+}
+
+.mini-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 0;
+  background: rgba(14, 26, 74, 0.06);
+  color: var(--ink-navy);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), transform 120ms var(--ease);
+}
+
+.mini-icon-btn:hover {
+  background: rgba(14, 26, 74, 0.12);
+}
+
+.mini-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.mini-svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.3;
+}
+
+@media (max-width: 480px) {
+  .widget-card {
+    border-radius: 40px;
+  }
+  .widget-header {
+    padding: 20px 18px 0 22px;
+  }
+  .day-title {
+    font-size: 22px;
+  }
+  .goal-subtitle {
+    font-size: 12.5px;
+  }
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .pour-btn {
+    height: 42px;
+    padding: 0 14px 0 12px;
+    font-size: 14.5px;
+  }
+  .ruler {
+    right: 12px;
+  }
+  .tick {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+  .studio-bar {
+    padding: 6px 8px;
+  }
+  .seg-btn {
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+}
